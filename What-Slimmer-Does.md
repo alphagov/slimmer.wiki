@@ -38,7 +38,7 @@ The `.header-context` element typically wraps the 'breadcrumb' trail on the site
 
 Used to add a content specific link to the 'breadcrumb' trail
 
-Looks at the `x-section-name` and x-section-link` meta tags in the template (will have been copied here by `TagMover` above), and if both are present, it will construct and append a link to the `ol` within a `nav[role=navigation]` in the template.
+Looks at the `x-section-name` and `x-section-link` meta tags in the template (will have been copied here by `TagMover` above), and if both are present, it will construct and append a link to the `ol` within a `nav[role=navigation]` in the template.
 
 _Note:_ This is currently a little brittle.  The Related Items box also contains a `nav[role=navigation]`, that contains a `ul`.  If this was ever changed to an `ol`, bad things could happen.
 
