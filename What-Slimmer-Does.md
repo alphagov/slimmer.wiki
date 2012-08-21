@@ -57,3 +57,28 @@ Populates the contents of the related items box.
 If a related items placeholder (`body.mainstream div#related-items`) is present in the Rails response, a related items block is build using a template from static, and data from panopticon and then inserted replacing the placeholder in the template.
 
 To generate the block, the slug is determined by taking the first part of the requested URL.  This is used to look up the artefact in panopticon.  This then gets a raw erb template from static, and renders it using the data from panopticon.
+
+## Error set
+
+This just applies the TitleInserter processor
+
+## Admin set
+
+This applies the following set:
+
+* TitleInserter
+* TagMover
+* AdminTitleInserter
+* FooterRemover
+* BodyInserter
+* BodyClassCopier
+
+These are documented above except for:
+
+### AdminTitleInserter
+
+Looks for a `#site-title` in the Rails template, and replaces the content of the template's `.gds-header h2` with it's content.
+
+### FooterRemover
+
+Removes the `#footer` element from the Rails response.
