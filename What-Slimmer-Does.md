@@ -36,15 +36,19 @@ The `.header-context` element typically wraps the 'breadcrumb' trail on the site
 
 ### SectionInserter
 
-Used to add a content specific link to the 'breadcrumb' trail
+Used to add a content specific section links to the 'breadcrumb' trail
 
-Looks at the `x-section-name` and `x-section-link` meta tags in the template (will have been copied here by `TagMover` above), and if both are present, it will construct and append a link to the `ol` within a `nav[role=navigation]` in the template.
-
-_Note:_ This is currently a little brittle.  The Related Items box also contains a `nav[role=navigation]`, that contains a `ul`.  If this was ever changed to an `ol`, bad things could happen.
+This looks at the artefact it's given, and finds the primary section.  It then adds links for this section and all its ancestors in reverse order.  It uses the tag's `web_url` property for the link.
 
 ### GoogleAnalyticsConfigurator
 
-Looks for one or more of a set of custom headers in the Rails response, and appends lines to the Google analytics config JS content to add corresponding custom vars.
+This appends lines to the Google analytics config JS content to add corresponding custom vars.  It adds the following items:
+
+* Section - This is the title of the artefacts primary root section (aka base section).
+* Format - This is set from the `X-Slimmer-Format` HTTP header
+* NeedID - This is set from the artefact
+* Proposition - This is set from the artefact.  If the `business_proposition` boolean entry is present, this is set to 'business' or 'citizen' based on it.
+* ResultCount - This is set from the `X-Slimmer-Result-Count` HTTP header
 
 ### SearchPathSetter
 
@@ -54,9 +58,7 @@ If there is an `X-Slimmer-Search-Path` header in the Rails response, it finds th
 
 Populates the contents of the related items box.
 
-If a related items placeholder (`body.mainstream div#related-items`) is present in the Rails response, a related items block is build using a template from static, and data from panopticon and then inserted replacing the placeholder in the template.
-
-To generate the block, the slug is determined by taking the first part of the requested URL.  This is used to look up the artefact in panopticon.  This then gets a raw erb template from static, and renders it using the data from panopticon.
+If a related items placeholder (`body.mainstream div#related-items`) is present in the Rails response, and an artefact has been given, a related items block is rendered using the related.raw template from static, and the artefact data.  This is then inserted replacing the placeholder in the template.
 
 ## Error set
 
